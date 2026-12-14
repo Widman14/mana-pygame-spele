@@ -5,7 +5,6 @@ Vienkārša 2D spēle, kas veidota ar Python un Pygame. Spēlētājs vada kosmos
 ## Prasības
 - Python 3
 - Pygame
-```
 
 ## Vadība
 - Kreisā bultiņa vai A — kustība pa kreisi
