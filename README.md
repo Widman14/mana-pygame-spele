@@ -17,8 +17,8 @@ Vienkārša 2D spēle, kas veidota ar Python un Pygame. Spēlētājs vada kosmos
 - Spēlētājam ir trīs dzīvības.
 - Jo vairāk punktu, jo ātrāk un biežāk parādās objekti.
 
-## Spēles izstrādei tikai izmantots Mākslīgais intelekts:
-- Idejas uzlabošanai
+## Spēles izstrādei tika izmantots Mākslīgais intelekts:
+- Idejas uzlabošana
 - Palīdzība ar kodu krītošajām zvaigznēm
 - Palīdzība ar kļūdām kodā
 
