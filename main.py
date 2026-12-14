@@ -15,6 +15,8 @@ melna = (10, 12, 35)
 zila = (70, 130, 255)
 balta = (255, 255, 255)
 dzeltena = (255, 220, 60)
+sarkana = (240, 75, 75)
+zala = (70, 220, 140)
 
 fonts = pygame.font.SysFont("arial", 28)
 
@@ -22,10 +24,11 @@ fonts = pygame.font.SysFont("arial", 28)
 speletajs = pygame.Rect(370, 520, 60, 35)
 speletaja_atrums = 7
 
-# Zvaigzne
-zvaigzne = pygame.Rect(random.randint(20, 750), -30, 25, 25)
-zvaigznes_atrums = 4
+# Krītosie objekti
+objekti = []
 punkti = 0
+dzivibas = 3
+pedejais_objekts = pygame.time.get_ticks()
 
 darbojas = True
 
@@ -43,30 +46,51 @@ while darbojas:
     if taustini[pygame.K_RIGHT] or taustini[pygame.K_d]:
         speletajs.x += speletaja_atrums
 
-    if speletajs.left < 0:
-        speletajs.left = 0
-    if speletajs.right > platums:
-        speletajs.right = platums
+    speletajs.clamp_ip(pygame.Rect(0, 0, platums, augstums))
 
-    # Zvaigznes kustiba un savaksana
-    zvaigzne.y += zvaigznes_atrums
+    # Jaunu objektu veidosana
+    tagad = pygame.time.get_ticks()
+    if tagad - pedejais_objekts > 800:
+        veids = "zvaigzne" if random.random() < 0.75 else "meteors"
+        izmers = 25 if veids == "zvaigzne" else 30
+        objekti.append({
+            "taisnsturis": pygame.Rect(random.randint(20, platums - 40), -30, izmers, izmers),
+            "veids": veids
+        })
+        pedejais_objekts = tagad
 
-    if speletajs.colliderect(zvaigzne):
-        punkti += 1
-        zvaigzne.x = random.randint(20, 750)
-        zvaigzne.y = -30
+    # Objektu kustiba un sadursmes
+    for objekts in objekti[:]:
+        taisnsturis = objekts["taisnsturis"]
+        taisnsturis.y += 4
 
-    if zvaigzne.top > augstums:
-        zvaigzne.x = random.randint(20, 750)
-        zvaigzne.y = -30
+        if speletajs.colliderect(taisnsturis):
+            if objekts["veids"] == "zvaigzne":
+                punkti += 1
+            else:
+                dzivibas -= 1
+            objekti.remove(objekts)
+        elif taisnsturis.top > augstums:
+            objekti.remove(objekts)
 
     # Attelosana
     ekrans.fill(melna)
-    pygame.draw.rect(ekrans, zila, speletajs)
-    pygame.draw.circle(ekrans, dzeltena, zvaigzne.center, 12)
+    pygame.draw.polygon(ekrans, zila, [
+        (speletajs.centerx, speletajs.top),
+        (speletajs.left, speletajs.bottom),
+        (speletajs.centerx, speletajs.bottom - 10),
+        (speletajs.right, speletajs.bottom)
+    ])
 
-    teksts = fonts.render("Punkti: " + str(punkti), True, balta)
-    ekrans.blit(teksts, (20, 15))
+    for objekts in objekti:
+        taisnsturis = objekts["taisnsturis"]
+        if objekts["veids"] == "zvaigzne":
+            pygame.draw.circle(ekrans, dzeltena, taisnsturis.center, 12)
+        else:
+            pygame.draw.circle(ekrans, sarkana, taisnsturis.center, 15)
+
+    ekrans.blit(fonts.render("Punkti: " + str(punkti), True, balta), (20, 15))
+    ekrans.blit(fonts.render("Dzivibas: " + str(dzivibas), True, zala), (620, 15))
 
     pygame.display.update()
 
