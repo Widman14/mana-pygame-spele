@@ -22,7 +22,7 @@ Vienkārša 2D spēle, kas veidota ar Python un Pygame. Spēlētājs vada kosmos
 - Palīdzība ar kodu krītošajām zvaigznēm
 - Palīdzība ar kļūdām kodā
 
-## Spēles autortiesības, izplatīšanu un mainīšanu aizsargā MIT license, kas aprakstīta LICENSE failā.
-## Spēle veidota ar godīgu dizainu un seko visiem VDAR nosacījumiem. 
+## Spēles autortiesības, izplatīšanu un mainīšanu aizsargā MIT license, kas aprakstīta LICENSE failā. Izvēlējos tieši šo licensi, jo vēlos, lai iclvēkiem ir iespēja papildināt, uzlabot un dalīties ar šo spēli.
+## Spēle veidota ar etīsku dizainu un seko visiem VDAR nosacījumiem - spēle neievāc personas datus, un tiek ievērota lietotāju drošība.
 
 # Paldies, ka spēlēji!
