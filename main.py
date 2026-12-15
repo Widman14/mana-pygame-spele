@@ -24,6 +24,15 @@ mazs_fonts = pygame.font.SysFont("arial", 22)
 fonts = pygame.font.SysFont("arial", 28)
 liels_fonts = pygame.font.SysFont("arial", 55)
 
+# BILDES IELADE (bilde.jpg jabut taja pasa mape, kur sis kods)
+try:
+    sakuma_bilde = pygame.image.load("bilde.jpg").convert()
+    # Maina izmeru uz 220x220 pikseliem
+    sakuma_bilde = pygame.transform.scale(sakuma_bilde, (220, 220))
+except FileNotFoundError:
+    sakuma_bilde = None
+    print("Uzmanibu: Fails 'bilde.jpg' netika atrasts!")
+
 # SPELETAJS
 speletajs = pygame.Rect(370, 520, 60, 35)
 atrums = 7
@@ -154,25 +163,30 @@ while darbojas:
     zimet_fonu()
 
     if sakuma_ekrans:
-        zimet_centretu_tekstu("ZVAIGZNU KERAJS", liels_fonts, dzeltena, 90)
+        zimet_centretu_tekstu("ZVAIGZNU KERAJS", liels_fonts, dzeltena, 75)
         
+        # Uzzime bilde.jpg labaja puse ar ramiti
+        if sakuma_bilde:
+            ekrans.blit(sakuma_bilde, (525, 195))
+            pygame.draw.rect(ekrans, peleka, (523, 193, 224, 224), 2)
+
         # NOTEIKUMI UN VIZUALIE PIEMERI
-        zimet_centretu_tekstu("NOTEIKUMI:", fonts, peleka, 175)
+        zimet_tekstu("NOTEIKUMI:", fonts, peleka, 50, 175)
         
-        pygame.draw.circle(ekrans, dzeltena, (235, 225), 10)
-        zimet_tekstu("Dzeltenas zvaigznes dod +1 punktu", mazs_fonts, balta, 260, 212)
+        pygame.draw.circle(ekrans, dzeltena, (65, 225), 10)
+        zimet_tekstu("Dzeltenas zvaigznes dod +1 punktu", mazs_fonts, balta, 90, 212)
         
-        pygame.draw.circle(ekrans, sarkana, (235, 265), 12)
-        zimet_tekstu("Sarkanie meteori atnem 1 dzivibu (kopaa 3)", mazs_fonts, balta, 260, 252)
+        pygame.draw.circle(ekrans, sarkana, (65, 265), 12)
+        zimet_tekstu("Sarkanie meteori atnem 1 dzivibu (kopaa 3)", mazs_fonts, balta, 90, 252)
         
-        zimet_centretu_tekstu("Jo vairak punktu, jo atrak krit objekti!", mazs_fonts, peleka, 300)
+        zimet_tekstu("Jo vairak punktu, jo atrak krit objekti!", mazs_fonts, peleka, 50, 300)
 
         # KONTROLES
-        zimet_centretu_tekstu("KONTROLES:", fonts, peleka, 370)
-        zimet_centretu_tekstu("Kustiba pa kreisi / labi:  [ <- ] [ -> ]  vai  [ A ] [ D ]", mazs_fonts, balta, 415)
+        zimet_tekstu("KONTROLES:", fonts, peleka, 50, 370)
+        zimet_tekstu("Kustiba pa kreisi / labi: [ <- ] [ -> ] vai [ A ] [ D ]", mazs_fonts, balta, 50, 415)
 
         # SAKUMS
-        zimet_centretu_tekstu("Spied SPACE, lai saktu!", fonts, zala, 505)
+        zimet_centretu_tekstu("Spied SPACE, lai saktu!", fonts, zala, 515)
 
     elif spelet:
         taustini = pygame.key.get_pressed()
