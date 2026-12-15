@@ -17,8 +17,10 @@ zila = (70, 130, 255)
 dzeltena = (255, 220, 60)
 sarkana = (240, 75, 75)
 zala = (70, 220, 140)
+peleka = (180, 190, 220)
 
 # TEKSTS
+mazs_fonts = pygame.font.SysFont("arial", 22)
 fonts = pygame.font.SysFont("arial", 28)
 liels_fonts = pygame.font.SysFont("arial", 55)
 
@@ -46,6 +48,12 @@ for i in range(100):
 def zimet_tekstu(teksts, fonts, krasa, x, y):
     attels = fonts.render(str(teksts), True, krasa)
     ekrans.blit(attels, (x, y))
+
+
+def zimet_centretu_tekstu(teksts, fonts, krasa, y):
+    attels = fonts.render(str(teksts), True, krasa)
+    rect = attels.get_rect(center=(platums // 2, y))
+    ekrans.blit(attels, rect)
 
 
 def sakt_speli():
@@ -146,12 +154,25 @@ while darbojas:
     zimet_fonu()
 
     if sakuma_ekrans:
-        zimet_tekstu("ZVAIGZNU KERAJS", liels_fonts, dzeltena, 175, 170)
-        zimet_tekstu(
-            "Savac zvaigznes un izvairies no meteoriem!",
-            fonts, balta, 95, 270
-        )
-        zimet_tekstu("Spied SPACE, lai saktu!", fonts, zala, 230, 420)
+        zimet_centretu_tekstu("ZVAIGZNU KERAJS", liels_fonts, dzeltena, 90)
+        
+        # NOTEIKUMI UN VIZUALIE PIEMERI
+        zimet_centretu_tekstu("NOTEIKUMI:", fonts, peleka, 175)
+        
+        pygame.draw.circle(ekrans, dzeltena, (235, 225), 10)
+        zimet_tekstu("Dzeltenas zvaigznes dod +1 punktu", mazs_fonts, balta, 260, 212)
+        
+        pygame.draw.circle(ekrans, sarkana, (235, 265), 12)
+        zimet_tekstu("Sarkanie meteori atnem 1 dzivibu (kopaa 3)", mazs_fonts, balta, 260, 252)
+        
+        zimet_centretu_tekstu("Jo vairak punktu, jo atrak krit objekti!", mazs_fonts, peleka, 300)
+
+        # KONTROLES
+        zimet_centretu_tekstu("KONTROLES:", fonts, peleka, 370)
+        zimet_centretu_tekstu("Kustiba pa kreisi / labi:  [ <- ] [ -> ]  vai  [ A ] [ D ]", mazs_fonts, balta, 415)
+
+        # SAKUMS
+        zimet_centretu_tekstu("Spied SPACE, lai saktu!", fonts, zala, 505)
 
     elif spelet:
         taustini = pygame.key.get_pressed()
@@ -176,15 +197,9 @@ while darbojas:
         zimet_rezultatu()
 
     else:
-        zimet_tekstu("SPELE BEIGUSIES!", liels_fonts, sarkana, 180, 180)
-        zimet_tekstu(
-            "Tavs rezultats: " + str(punkti),
-            fonts, balta, 270, 280
-        )
-        zimet_tekstu(
-            "Spied SPACE, lai speletu velreiz!",
-            fonts, zala, 145, 400
-        )
+        zimet_centretu_tekstu("SPELE BEIGUSIES!", liels_fonts, sarkana, 200)
+        zimet_centretu_tekstu("Tavs rezultats: " + str(punkti), fonts, balta, 290)
+        zimet_centretu_tekstu("Spied SPACE, lai speletu velreiz!", fonts, zala, 410)
 
     pygame.display.update()
 
